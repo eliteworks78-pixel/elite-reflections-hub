@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Business Hub — Scan to open</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#06b6d4;--muted:#94a3b8;color-scheme:dark}
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial}
+    body{background:linear-gradient(180deg,#071024 0%, #081329 60%);display:flex;align-items:center;justify-content:center;padding:24px}
+    .wrap{width:100%;max-width:860px;background:rgba(255,255,255,0.02);border-radius:14px;padding:18px;box-shadow:0 10px 30px rgba(2,6,23,0.6)}
+    .header{display:flex;gap:12px;align-items:center}
+    .logo{width:64px;height:64px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:flex;align-items:center;justify-content:center;color:#001; font-weight:700}
+    h1{margin:0;font-size:18px}
+    p.sub{margin:2px 0 12px;color:var(--muted);font-size:13px}
+    .tabs{display:flex;gap:8px;margin-bottom:12px}
+    .tab{padding:8px 12px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.03);cursor:pointer;color:var(--muted)}
+    .tab.active{background:linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));border-color:rgba(255,255,255,0.06);color:#fff}
+    .content{display:grid;grid-template-columns:1fr 320px;gap:18px}
+    .panel{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:14px;border-radius:12px}
+    .links{display:flex;flex-direction:column;gap:10px}
+    .link{display:flex;gap:12px;align-items:center;padding:10px;border-radius:10px;background:rgba(255,255,255,0.01);border:1px solid rgba(255,255,255,0.02)}
+    .link a{color:#fff;text-decoration:none;font-weight:600}
+    .qrbox{text-align:center}
+    .qrbox img{max-width:100%;border-radius:8px}
+    .small{font-size:12px;color:var(--muted)}
+    input[type=text]{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#fff}
+    .row{display:flex;gap:8px}
+    button{padding:8px 10px;border-radius:8px;border:0;background:var(--accent);color:#021024;cursor:pointer}
+    footer{margin-top:12px;color:var(--muted);font-size:12px}
+    @media(max-width:880px){.content{grid-template-columns:1fr;}.qrbox{order:-1}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div class="logo">ER</div>
+      <div>
+        <h1>Elite Reflections Hub</h1>
+        <p class="sub">One QR that opens all your business links: Instagram, Facebook, Store, Portfolio, WhatsApp.</p>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Sections">
+      <button class="tab active" data-tab="main">Main</button>
+      <button class="tab" data-tab="links">Links</button>
+      <button class="tab" data-tab="settings">Settings</button>
+    </div>
+
+    <div class="content">
+      <div class="panel" id="main">
+        <h3 style="margin-top:0">Your public hub</h3>
+        <p class="small">This single HTML file is your landing page. Upload it to any web host (GitHub Pages, Netlify, your hosting) and then create a QR code that points to this page. Scanners will see all your business links.</p>
+
+        <div class="links" id="links-list"></div>
+
+        <footer>Tip: Links are already set for Elite Reflections. You can change them anytime in the Settings tab.</footer>
+      </div>
+
+      <div class="panel qrbox">
+        <h4 style="margin:0 0 8px 0">QR code</h4>
+        <p class="small">Enter the page URL (or leave as "this page" after you upload) and click Generate.</p>
+        <input id="targetUrl" type="text" placeholder="https://yourdomain.com/hub.html" />
+        <div style="height:10px"></div>
+        <div class="row">
+          <button id="gen">Generate QR</button>
+          <a id="downloadLink" download="qr.png" style="display:inline-block;text-decoration:none"><button id="dl">Download</button></a>
+        </div>
+        <div style="height:12px"></div>
+        <div id="qrwrap">
+          <img id="qrimg" alt="QR code will appear here" src="" />
+        </div>
+
+        <hr style="margin:14px 0;border:none;border-top:1px solid rgba(255,255,255,0.03)" />
+        <p class="small">Quick actions</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button id="copyLink">Copy Link</button>
+          <button id="openLink">Open Link</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="height:12px"></div>
+
+    <div class="panel" id="settings" style="margin-top:12px">
+      <h3 style="margin-top:0">Settings — update your links</h3>
+      <label class="small">Instagram URL</label>
+      <input id="instagram" type="text" value="https://www.instagram.com/elite_reflections78/" />
+      <label class="small">Facebook URL</label>
+      <input id="facebook" type="text" value="https://www.facebook.com/profile.php?id=61579749085264" />
+      <label class="small">Store URL</label>
+      <input id="store" type="text" value="https://sulemankaleem.myshopify.com" />
+      <label class="small">Portfolio URL</label>
+      <input id="portfolio" type="text" value="https://drive.google.com/file/d/15WPrLOH4Jhd6Q__2snItKsM_28-m6ak8/view?usp=drivesdk" />
+      <label class="small">WhatsApp</label>
+      <input id="whatsapp" type="text" value="https://wa.me/923125484670" />
+      <div style="height:8px"></div>
+      <div class="row">
+        <button id="save">Save to localStorage</button>
+        <button id="reset">Reset defaults</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const defaults = {
+      instagram: 'https://www.instagram.com/elite_reflections78/',
+      facebook: 'https://www.facebook.com/profile.php?id=61579749085264',
+      store: 'https://sulemankaleem.myshopify.com',
+      portfolio: 'https://drive.google.com/file/d/15WPrLOH4Jhd6Q__2snItKsM_28-m6ak8/view?usp=drivesdk',
+      whatsapp: 'https://wa.me/923125484670'
+    };
+
+    document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click', (e)=>{
+      document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+      e.currentTarget.classList.add('active');
+      const t = e.currentTarget.dataset.tab;
+      document.getElementById('main').style.display = t==='main' ? 'block' : 'none';
+      document.getElementById('settings').style.display = t==='settings' ? 'block' : 'none';
+      if(t==='links') { document.getElementById('main').style.display='block'; window.scrollTo({top:document.getElementById('links-list').offsetTop, behavior:'smooth'}) }
+    }));
+
+    function load(){
+      const saved = JSON.parse(localStorage.getItem('hubLinks') || 'null');
+      return saved ? saved : defaults;
+    }
+    function save(obj){ localStorage.setItem('hubLinks', JSON.stringify(obj)); renderLinks(); }
+    function reset(){ localStorage.removeItem('hubLinks'); renderLinks(); }
+
+    function renderLinks(){
+      const data = load();
+      document.getElementById('instagram').value = data.instagram;
+      document.getElementById('facebook').value = data.facebook;
+      document.getElementById('store').value = data.store;
+      document.getElementById('portfolio').value = data.portfolio;
+      document.getElementById('whatsapp').value = data.whatsapp;
+
+      const list = document.getElementById('links-list'); list.innerHTML='';
+      const items = [
+        {name:'Instagram', url:data.instagram},
+        {name:'Facebook', url:data.facebook},
+        {name:'Store', url:data.store},
+        {name:'Portfolio', url:data.portfolio},
+        {name:'WhatsApp', url:data.whatsapp}
+      ];
+      items.forEach(it=>{
+        const el = document.createElement('div'); el.className='link';
+        el.innerHTML = `<div style="flex:1"><div style="font-size:13px;color:var(--muted)">${it.name}</div><a href="${it.url}" target="_blank" rel="noopener">${it.url}</a></div><div style="align-self:center"><button data-url="${it.url}" class="copybtn">Copy</button></div>`;
+        list.appendChild(el);
+      });
+      document.querySelectorAll('.copybtn').forEach(b=>b.addEventListener('click', e=>{ navigator.clipboard.writeText(e.currentTarget.dataset.url); alert('Link copied'); }));
+    }
+
+    renderLinks();
+
+    document.getElementById('save').addEventListener('click', ()=>{
+      const obj = {
+        instagram: document.getElementById('instagram').value || defaults.instagram,
+        facebook: document.getElementById('facebook').value || defaults.facebook,
+        store: document.getElementById('store').value || defaults.store,
+        portfolio: document.getElementById('portfolio').value || defaults.portfolio,
+        whatsapp: document.getElementById('whatsapp').value || defaults.whatsapp
+      };
+      save(obj);
+      alert('Saved in this browser. To make permanent, re-upload this HTML with your updated links.');
+    });
+    document.getElementById('reset').addEventListener('click', ()=>{ if(confirm('Reset to default links?')){ reset(); renderLinks(); } });
+
+    const qrimg = document.getElementById('qrimg');
+    const genBtn = document.getElementById('gen');
+    const dlLink = document.getElementById('downloadLink');
+    genBtn.addEventListener('click', ()=>{
+      const url = document.getElementById('targetUrl').value.trim();
+      if(!url){ alert('Enter the final page URL (where you will upload this file)'); return }
+      const enc = encodeURIComponent(url);
+      const api = `https://chart.googleapis.com/chart?chs=400x400&cht=qr&chl=${enc}`;
+      qrimg.src = api;
+      dlLink.href = api;
+    });
+
+    document.getElementById('copyLink').addEventListener('click', ()=>{
+      const v = document.getElementById('targetUrl').value.trim(); if(!v){ alert('Enter link first'); return }
+      navigator.clipboard.writeText(v); alert('Link copied');
+    });
+    document.getElementById('openLink').addEventListener('click', ()=>{
+      const v = document.getElementById('targetUrl').value.trim(); if(!v){ alert('Enter link first'); return }
+      window.open(v, '_blank');
+    });
+
+    if(location.href && location.protocol.startsWith('http')){
+      document.getElementById('targetUrl').value = location.href;
+    }
+  </script>
+</body>
+</html>
